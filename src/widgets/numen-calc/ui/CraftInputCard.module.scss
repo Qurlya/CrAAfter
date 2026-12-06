@@ -1,0 +1,65 @@
+.inventory-toggle {
+  display: flex;
+  flex-direction: row;
+  border-radius: 12px;
+  background: var(--surface-container-low);
+  border: 1px solid var(--outline-variant);
+  padding: 16px;
+  gap: 16px;
+  align-items: center;
+
+  &__info{
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 4px;
+  }
+
+  &__title{
+    font-family: $secondary-font;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+    letter-spacing: 0.1px;
+    color: var(--on-surface);
+  }
+
+  &__description{
+    font-family: $secondary-font;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 20px;
+    color: var(--on-surface-variant);
+  }
+}
+
+.inventory-grid {
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+}
+
+.inventory-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.25s ease, opacity 0.2s ease, margin-top 0.25s ease;
+  margin-top: -16px;
+
+  &--open {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    margin-top: 0;
+  }
+
+  &__inner {
+    overflow: hidden;
+  }
+}
+
+.inventory-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+

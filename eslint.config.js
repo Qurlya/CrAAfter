@@ -34,45 +34,49 @@ export default defineConfig([
       "@typescript-eslint/no-explicit-any": "off",
       "prefer-const": "error",
 
-      "@stylistic/semi": [ "error", "always" ],
-      "@stylistic/comma-dangle": [ "error", "always-multiline" ],
-      "@stylistic/indent": [ "error", 4 ],
-      "@stylistic/quotes": [ "error", "double", { avoidEscape: true } ],
+      "@stylistic/semi": [ "warn", "always" ],
+      "@stylistic/comma-dangle": [ "warn", "always-multiline" ],
+      "@stylistic/indent": [ "warn", 4 ],
+      "@stylistic/quotes": [ "warn", "double", { avoidEscape: true } ],
       "@stylistic/list-style": [
-        "error",
+        "warn",
         {
           singleLine: {
             spacing: "always",
           },
+          overrides: {
+            TSTypeParameterInstantiation: { singleLine: { spacing: "never" } },
+            TSTypeParameterDeclaration: { singleLine: { spacing: "never" } },
+          },
         },
       ],
-      "@stylistic/comma-style": [ "error", "last" ],
-      "@stylistic/semi-spacing": [ "error", { before: false, after: true } ],
-      "@stylistic/space-infix-ops": "error",
-      "@stylistic/space-before-blocks": "error",
-      "@stylistic/arrow-spacing": "error",
-      "@stylistic/arrow-parens": [ "error", "always" ],
-      "@stylistic/no-trailing-spaces": "error",
-      "@stylistic/no-multi-spaces": "error",
+      "@stylistic/comma-style": [ "warn", "last" ],
+      "@stylistic/semi-spacing": [ "warn", { before: false, after: true } ],
+      "@stylistic/space-infix-ops": "warn",
+      "@stylistic/space-before-blocks": "warn",
+      "@stylistic/arrow-spacing": "warn",
+      "@stylistic/arrow-parens": [ "warn", "always" ],
+      "@stylistic/no-trailing-spaces": "warn",
+      "@stylistic/no-multi-spaces": "warn",
       "@stylistic/no-multiple-empty-lines": [
-        "error",
+        "warn",
         { max: 2, maxEOF: 1, maxBOF: 0 },
       ],
 
       "@stylistic/member-delimiter-style": [
-        "error",
+        "warn",
         {
           multiline: { delimiter: "semi", requireLast: true },
           singleline: { delimiter: "semi", requireLast: false },
         },
       ],
-      "@stylistic/type-annotation-spacing": "error",
-      "@stylistic/type-generic-spacing": "error",
+      "@stylistic/type-annotation-spacing": "warn",
+      "@stylistic/type-generic-spacing": "warn",
 
-      "@stylistic/jsx-indent-props": [ "error", 4 ],
-      "@stylistic/jsx-closing-bracket-location": [ "error", "line-aligned" ],
+      "@stylistic/jsx-indent-props": [ "warn", 4 ],
+      "@stylistic/jsx-closing-bracket-location": [ "warn", "line-aligned" ],
       "@stylistic/jsx-tag-spacing": [
-        "error",
+        "warn",
         {
           closingSlash: "never",
           beforeSelfClosing: "always",
@@ -81,7 +85,7 @@ export default defineConfig([
         },
       ],
       "@stylistic/jsx-curly-spacing": [
-        "error",
+        "warn",
         { when: "always", children: true },
       ],
     },

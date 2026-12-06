@@ -1,0 +1,56 @@
+.switch {
+  &__wrapper {
+    display: inline-flex;
+    align-items: center;
+    position: relative;
+    cursor: pointer;
+    user-select: none;
+    flex-shrink: 0;
+  }
+
+  &__input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+    position: absolute;
+
+    &:checked + .switch__track {
+      background-color: var(--primary);
+
+      &::before {
+        transform: translateX(20px);
+      }
+    }
+
+    &:focus-visible + .switch__track {
+      box-shadow: 0 0 0 3px var(--primary-container);
+    }
+
+    &:disabled + .switch__track {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+
+  &__track {
+    display: inline-block;
+    position: relative;
+    width: 44px;
+    height: 24px;
+    border-radius: 9999px;
+    background-color: var(--outline-variant);
+    transition: background-color 0.2s ease;
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background-color: var(--surface-container-lowest);
+      transition: transform 0.2s ease;
+    }
+  }
+}
